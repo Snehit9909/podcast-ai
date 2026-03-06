@@ -1,0 +1,54 @@
+{
+  "family": "podcast-backend-task",
+  "taskRoleArn": "arn:aws:iam::106611079163:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::106611079163:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "256",
+  "memory": "512",
+  "runtimePlatform": {
+    "operatingSystemFamily": "LINUX"
+  },
+  "containerDefinitions": [
+    {
+      "name": "podcast-backend",
+      "image": "106611079163.dkr.ecr.ap-south-1.amazonaws.com/podcast-backend@sha256:ced96222aa546d9203d59b237411778af2db24a40e268c9552e2009a0c4edbbd",
+      "cpu": 256,
+      "memory": 512,
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8001,
+          "hostPort": 8001,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "AGENTCORE_MEMORY_ID",
+          "value": "PodcastAgentMemory_C82Mbb6cTH-UJgy93GwQo"
+        },
+        {
+          "name": "PODCAST_AGENT_PORT",
+          "value": "8001"
+        },
+        {
+          "name": "PODCAST_AGENT_HOST",
+          "value": "0.0.0.0"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/podcast-backend",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ],
+  "volumes": [],
+  "placementConstraints": []
+}

@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+boto3
+botocore
+amazon-transcribe
+pydantic
+python-dotenv==1.0.0
+strands-agents
+bedrock-agentcore
+websockets
+aiohttp
